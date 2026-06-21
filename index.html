@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ma'am aiks ૮꒰ ˶• ༝ •˶꒱ა ♡</title>
+  <link rel="icon" type="image/png" href="maam_aiks.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500,600;1,400&family=EB+Garamond:ital@0;1&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&family=Dancing+Script&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+
+  <div class="ambient-petals" id="ambientPetals" aria-hidden="true"></div>
+
+  <!-- Global side bobbing wildflower bouquets -->
+  <div class="side-bouquet bouquet-left" aria-hidden="true">
+    <svg viewBox="0 0 120 180">
+      <use href="#wildflowerBouquet"></use>
+    </svg>
+  </div>
+  <div class="side-bouquet bouquet-right" aria-hidden="true">
+    <svg viewBox="0 0 120 180">
+      <use href="#wildflowerBouquet"></use>
+    </svg>
+  </div>
+
+  <section id="lockScreen" class="screen lock-screen">
+    <div class="paper-texture"></div>
+    <button id="lockExitBtn" class="exit-btn" aria-label="Close">✕ close</button>
+
+    <div class="lock-card">
+      <div class="seal">
+        <svg viewBox="0 0 24 24" class="seal-flower">
+          <path
+            d="M12 21s-7.5-4.6-10-9.2C0.3 8.6 2 5 5.5 5c2 0 3.4 1.1 4.2 2.4C10.5 6.1 11.9 5 13.9 5 17.4 5 19 8.6 17.3 11.8 17.3 11.8 12 21 12 21z" />
+        </svg>
+      </div>
+
+      <p class="eyebrow">shubilibibopsugarhoneyiceandtea₍ᐢ._.ᐢ₎</p>
+      <h1 class="lock-title">enter the passcode</h1>
+      <p class="lock-sub">you know it by cardiac.</p>
+
+      <!-- Cassette Tape Player Widget -->
+      <div class="cassette-container">
+        <div class="cassette-card" id="cassetteTapeWidget" role="button" aria-label="Play cassette tape" tabindex="0">
+          <div class="cassette-ups">
+            <div class="cassette-screw cassette-screw1">+</div>
+            <div class="cassette-screw cassette-screw2">+</div>
+          </div>
+          <div class="cassette-card1">
+            <div class="cassette-line1"></div>
+            <div class="cassette-line2"></div>
+            <div class="cassette-yl">
+              <div class="cassette-roll">
+                <div class="cassette-s_wheel"></div>
+                <div class="cassette-tape"></div>
+                <div class="cassette-e_wheel"></div>
+              </div>
+              <p class="cassette-num">90</p>
+            </div>
+            <div class="cassette-or">
+              <p class="cassette-time">2×30min</p>
+            </div>
+          </div>
+          <div class="cassette-card2_main">
+            <div class="cassette-card2">
+              <div class="cassette-c1"></div>
+              <div class="cassette-t1"></div>
+              <div class="cassette-screw cassette-screw5">+</div>
+              <div class="cassette-t2"></div>
+              <div class="cassette-c2"></div>
+            </div>
+          </div>
+          <div class="cassette-downs">
+            <div class="cassette-screw cassette-screw3">+</div>
+            <div class="cassette-screw cassette-screw4">+</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="passcode-dots" id="passcodeDots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <p class="lock-error" id="lockError">eenkk - usob ma'am ₊˚⊹♡</p>
+
+      <div class="keypad" id="keypad">
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key key-ghost" data-key="hint">?</button>
+        <button class="key" data-key="0">0</button>
+        <button class="key key-ghost" data-key="back">⌫</button>
+      </div>
+
+      <p class="hint-text" id="hintText">hint: the day the orange was born</p>
+    </div>
+  </section>
+
+  <!-- ============ LOADING SCREEN ============ -->
+  <section id="loadingScreen" class="screen loading-screen" hidden>
+    <div class="paper-texture"></div>
+    <div class="loading-content">
+
+      <!-- Dog Animation from Uiverse.io (Namespaced & papercraft-enhanced) -->
+      <div class="dog-main">
+        <div class="dog">
+          <div class="dog__paws">
+            <div class="dog__bl-leg leg">
+              <div class="dog__bl-paw paw"></div>
+              <div class="dog__bl-top top"></div>
+            </div>
+            <div class="dog__fl-leg leg">
+              <div class="dog__fl-paw paw"></div>
+              <div class="dog__fl-top top"></div>
+            </div>
+            <div class="dog__fr-leg leg">
+              <div class="dog__fr-paw paw"></div>
+              <div class="dog__fr-top top"></div>
+            </div>
+          </div>
+
+          <div class="dog__body">
+            <div class="dog__tail"></div>
+          </div>
+
+          <div class="dog__head">
+            <div class="dog__snout">
+              <div class="dog__eyes">
+                <div class="dog__eye-l"></div>
+                <div class="dog__eye-r"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dog__head-c">
+            <div class="dog__ear-r"></div>
+            <div class="dog__ear-l"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="loading-eyebrow">gathering my thoughts</p>
+      <p class="loading-text">sending ma'am aika's letter...</p>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENVELOPE ============ -->
+  <section id="envelopeScreen" class="screen envelope-screen" hidden>
+    <div class="paper-texture"></div>
+    <div class="sprig sprig-left" aria-hidden="true"></div>
+    <div class="sprig sprig-right" aria-hidden="true"></div>
+
+    <button id="exitBtn" class="exit-btn" aria-label="Close">✕ close</button>
+
+    <p class="eyebrow eyebrow-center">it has finally arrived</p>
+
+    <div class="envelope-wrap">
+      <div id="envelope" class="envelope close" tabindex="0" role="button" aria-label="Open the letter">
+        <div class="env-shadow"></div>
+        <div class="env-back"></div>
+        <div class="letter-inner">
+          <div class="letter-lines">
+            <p class="line line-to">To: ma'am aika, ♡˚ʚ♡ɞ˚</p>
+            <p class="line">letting you know solely that i miss you on days that peace</p>
+            <p class="line">is mostly prominent, days as well when days are rough</p>
+            <p class="line line-sign">— Sincerely, Eliasgbas</p>
+          </div>
+          <div class="pressed-flower" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="dried-lavender">
+              <use href="#lavenderSprig"></use>
+            </svg>
+          </div>
+        </div>
+        <div class="env-front-pocket"></div>
+        <div class="env-flap">
+          <div class="wax-seal">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12 21s-7.5-4.6-10-9.2C0.3 8.6 2 5 5.5 5c2 0 3.4 1.1 4.2 2.4C10.5 6.1 11.9 5 13.9 5 17.4 5 19 8.6 17.3 11.8 17.3 11.8 12 21 12 21z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="tap-hint">tap the envelope to open it</p>
+  </section>
+
+  <!-- ============ FULL LETTER (floating modal) ============ -->
+  <div id="letterModal" class="modal-backdrop" hidden>
+    <div class="modal-bouquet modal-bouquet-left" aria-hidden="true">
+      <svg viewBox="0 0 120 180">
+        <use href="#wildflowerBouquet"></use>
+      </svg>
+    </div>
+    <div class="modal-bouquet modal-bouquet-right" aria-hidden="true">
+      <svg viewBox="0 0 120 180">
+        <use href="#wildflowerBouquet"></use>
+      </svg>
+    </div>
+
+    <div class="letter-modal">
+
+      <div class="letter-card-inner" id="letterCardInner">
+
+        <!-- ============ FRONT PAGE ============ -->
+        <div class="letter-page letter-page-front">
+          <div class="modal-hearts-top" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="mini-heart">
+              <path
+                d="M12 21s-7.5-4.6-10-9.2C0.3 8.6 2 5 5.5 5c2 0 3.4 1.1 4.2 2.4C10.5 6.1 11.9 5 13.9 5 17.4 5 19 8.6 17.3 11.8 17.3 11.8 12 21 12 21z" />
+            </svg>
+            <svg viewBox="0 0 24 24" class="mini-heart">
+              <path
+                d="M12 21s-7.5-4.6-10-9.2C0.3 8.6 2 5 5.5 5c2 0 3.4 1.1 4.2 2.4C10.5 6.1 11.9 5 13.9 5 17.4 5 19 8.6 17.3 11.8 17.3 11.8 12 21 12 21z" />
+            </svg>
+          </div>
+
+          <p class="modal-eyebrow">To: ma'am aika, ♡˚ʚ♡ɞ˚</p>
+
+          <div class="letter-body">
+            <p>letting you know solely that i miss you on days that peace is mostly prominent, days as well when days
+              are rough.૮꒰ ˶• ༝ •˶꒱ა
+              ♡ I feel incredibly blessed to have you in my life, ma'am, and I cherish every single opportunity to know
+              you better.
+              and also every chance na makita tika na happy whether it could be about me or something that you've done
+              for yourself,
+              it feels like a minute lang na nagkaila ta, but borderline it's been years already ang katumbas na kalipay
+              that you've given to me.
+              nothing could be happier than this, whether it could be small talks or random kulitan with you ma'am, was
+              well worth the heck of it all.</p>
+            <p>I know we are just beginning to rewrite our story, kay nahunong man jud kitang duha pero I'm sure that
+              it's gonna be hell of an adventure
+              ahead of us as we each grind for our goals(´｡• ◡ •｡`) ♡ only want us to take all the time in the
+              planet to take things slow and steady, without forcing each others' feelings to one another
+              even if i confessed already about how i feel about you ma'am.</p>
+            <p>I am still so eager to learn about you,and everything that makes you who you are. (❀❛ ֊ ❛„)♡
+              hopefully that in time, you will feel safe to share simong kasing2 nako, just as I am opening mine to you.
+              There
+              is no rush; if you could not be any happier, i would be happy even sa mga pag daog2 nimo nako
+              wahhahahahaha
+              ikaw ma'am ah nang power trip ka, joke wahahahaha you can run to me almost at any time, 
+              could be raining could be sunny but I'll be here waiting for you to come run to me as fast
+              as you could if times get rough and soffucating ma'am,₍ᐢ._.ᐢ₎ I hope you'll always find your way back to me.</p>
+            <p>As well as I am able to find my way back to you, opening my heart was a solely purpose I made for you ma'am
+              ♡˚ʚ♡ɞ˚ I hope that you will always find comfort in it, and that it will always be a safe place for you to run to 
+              even.
+            </p>
+          </div>
+
+          <div class="letter-page-footer">
+            <span class="swipe-hint">swipe left or click ➜</span>
+            <button class="flip-btn flip-btn-next" id="flipNextBtn" aria-label="Next page">Turn Page ↷</button>
+          </div>
+        </div>
+
+        <!-- ============ BACK PAGE ============ -->
+        <div class="letter-page letter-page-back">
+          <div class="modal-hearts-top" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="mini-heart">
+              <path
+                d="M12 21s-7.5-4.6-10-9.2C0.3 8.6 2 5 5.5 5c2 0 3.4 1.1 4.2 2.4C10.5 6.1 11.9 5 13.9 5 17.4 5 19 8.6 17.3 11.8 17.3 11.8 12 21 12 21z" />
+            </svg>
+            <svg viewBox="0 0 24 24" class="mini-heart">
+              <path
+                d="M12 21s-7.5-4.6-10-9.2C0.3 8.6 2 5 5.5 5c2 0 3.4 1.1 4.2 2.4C10.5 6.1 11.9 5 13.9 5 17.4 5 19 8.6 17.3 11.8 17.3 11.8 12 21 12 21z" />
+            </svg>
+          </div>
+
+          <p class="modal-eyebrow">(2)‧₊˚❀༉‧₊˚.</p>
+
+          <div class="letter-body">
+            <p>If the world is rough on you and you feel like noone could understand how you feel ma'am, there's me
+              if you feel like work was being to much and school works was being too much nimo, naa rako even on boring,
+              sad, happy, lonely, sick whatever ♡˚ʚ♡ɞ˚ you could think of any day there might have been, I'm here ma'am
+              arms wide open and all, might be cliche paminawn right as mao nani ako gi sulti pirme sa katong wapata na
+              hunong ૮(◞ ‸ ◟ )ა which is kinda sad and goul kaayo para nako to.</p>
+            <p>Times when I really understand how you feel, tired, sad, exhausted, drained kaso I was not lenient enough
+              I
+              kept forcing you
+              to reply nang kay taas2, and telling you this telling you that when all you wanted was rest lang, was
+              partly my fault
+              nag dahom rako gud, na it will enlighten you, but i don't know maybe it drained you more and I just want
+              to say sorry for that ma'am
+              karon maninuod nako watch out, I'll be anything whether it could be a rest or a happy pill, or stress
+              reliever, a random guy na maka yap ka
+              (unlimited na ma'am) wahhahaha random rants can, dawaton tanan baratatatatat ni ma'am aiks wahahahahhaha
+              ♡˚ʚ♡ɞ˚ dawaton na tanan. </p>
+            <p>or even will I act as your umbrella on rains until the flower blooms ma'am (´｡• ◡ •｡`) ♡ you've let me
+              exist in you life
+              might not be much ma'am, pero i'll be what it is in order to see you smile in bliss and reach your
+              endeavors in life, as you find your way into the world with or withour me, I just want you to be happy and safe, and if you could find that happiness with me ma'am
+              , then I would be the happiest as I've ever been(´｡• ◡ •｡`) ♡, would try my best to be the best version of me
+              to see the best version of you ma'am yieeeeeeeee my sugarplumpiehoneychamomiletea꒰˶˃ ᵕ ˂˶꒱aiks gabrillow pinaka
+              gwapa sa tanan kalibutan mwaaaaaaaaaaaa (˶  >   ₃  > ˶)♡.
+            </p>
+            <p class="letter-signature"
+              style="text-align: right; margin-top: 5px; font-style: italic; font-size: 0.75rem;">Sincerely
+              yours,<br>Elias Gbas(˶˃ ᵕ ˂˶)</p>
+          </div>
+
+          <div class="letter-page-footer">
+            <button class="flip-btn flip-btn-prev" id="flipPrevBtn" aria-label="Previous page">↶ Go Back</button>
+            <span class="swipe-hint">↶ swipe right or click</span>
+          </div>
+        </div>
+
+      </div>
+      <button id="closeBtn" class="letter-close-btn" aria-label="Close letter">×</button>
+    </div>
+  </div>
+
+  <!-- ============ GOODBYE ============ -->
+  <section id="goodbyeScreen" class="screen goodbye-screen" hidden>
+    <div class="paper-texture"></div>
+    <div class="goodbye-heart" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M12 21s-8-5-10.5-9.8C-0.5 7.5 2 4 6 4c2.3 0 4 1.3 4.9 2.8C11.8 5.3 13.5 4 15.8 4c4 0 6.5 3.5 4.5 7.2C18 16 12 21 12 21z" />
+      </svg>
+    </div>
+    <p class="goodbye-eyebrow">written in the quiet margins of distance from carcar and back ≧ᗜ≦</p>
+    <h2 class="goodbye-title">will be seeing you, ma'am aiks.</h2>
+    <div class="goodbye-poem" id="goodbyePoem">
+      In the bleak midwinter<br>
+      Frosty wind made moan<br>
+      Earth stood hard as iron<br>
+      Water like a stone.<br>
+      <br>
+      Snow had fallen,<br>
+      "Snow on snow,<br>
+      Snow on snow"<br>
+      In the bleak midwinter.<br>
+      <br>
+      Long ago, what can i give her<br>
+      Poor as i am,<br>
+      If i were a shepherd, i would bring a lamb<br>
+      If i were a wise man, i would do my part<br>
+      Yet what i can give her<br>
+      Give my heart( ˘͈ ᵕ ˘͈♡).
+    </div>
+    <div class="goodbye-actions">
+      <button id="reopenBtn" class="happy-btn">(˶˃ ᵕ ˂˶)</button>
+    </div>
+  </section>
+
+  <!-- music plays automatically in the background, no visible player -->
+  <audio id="songAudio" src="love-song.mp3" preload="auto" loop></audio>
+
+  <!-- ============ SVG SYMBOL & FILTER LIBRARY ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="lavenderSprig" viewBox="0 0 120 120">
+        <path d="M60 110 C 58 80, 60 40, 62 14" fill="none" stroke="#6b5b73" stroke-width="2" />
+        <g fill="#9b87b3" opacity="0.9">
+          <ellipse cx="62" cy="20" rx="6" ry="3" />
+          <ellipse cx="58" cy="28" rx="6" ry="3" />
+          <ellipse cx="64" cy="34" rx="6" ry="3" />
+          <ellipse cx="58" cy="42" rx="6" ry="3" />
+          <ellipse cx="64" cy="48" rx="6" ry="3" />
+          <ellipse cx="58" cy="56" rx="6" ry="3" />
+          <ellipse cx="64" cy="62" rx="6" ry="3" />
+        </g>
+        <path d="M61 16 q10 -10 20 -8" fill="none" stroke="#7c8c5e" stroke-width="2" />
+        <path d="M61 70 q-14 4 -20 16" fill="none" stroke="#7c8c5e" stroke-width="2" />
+        <path d="M62 90 q12 2 18 12" fill="none" stroke="#7c8c5e" stroke-width="2" />
+      </symbol>
+
+      <!-- Detailed wildflower bouquet symbol containing lavender stalks, eucalypti, and chamomile flowers -->
+      <symbol id="wildflowerBouquet" viewBox="0 0 120 180">
+        <!-- Stems -->
+        <path d="M55 170 C 58 140, 52 100, 40 40" fill="none" stroke="#68784d" stroke-width="2.5" />
+        <path d="M60 170 C 60 140, 60 90, 62 30" fill="none" stroke="#5d6d43" stroke-width="2.5" />
+        <path d="M65 170 C 62 140, 68 100, 80 50" fill="none" stroke="#68784d" stroke-width="2.5" />
+        <path d="M58 170 C 50 130, 42 100, 30 70" fill="none" stroke="#5d6d43" stroke-width="2" />
+        <path d="M62 170 C 70 130, 78 100, 90 65" fill="none" stroke="#5d6d43" stroke-width="2" />
+
+        <!-- Foliage / Leaves -->
+        <path d="M48 110 C 35 105, 30 95, 38 90 C 46 85, 48 100, 48 110 Z" fill="#7c8c5e" opacity="0.85" />
+        <path d="M72 115 C 85 110, 90 100, 82 95 C 74 90, 72 105, 72 115 Z" fill="#7c8c5e" opacity="0.85" />
+        <path d="M54 80 C 38 78, 35 68, 42 64 C 50 60, 54 70, 54 80 Z" fill="#8ca080" opacity="0.9" />
+        <path d="M66 85 C 82 83, 85 73, 78 69 C 70 65, 66 75, 66 85 Z" fill="#8ca080" opacity="0.9" />
+
+        <!-- Lavender Stems and Flowers (Left and Center) -->
+        <g fill="#9b87b3" opacity="0.95">
+          <ellipse cx="40" cy="40" rx="6" ry="3" transform="rotate(-15 40 40)" />
+          <ellipse cx="36" cy="48" rx="6" ry="3" transform="rotate(-15 36 48)" />
+          <ellipse cx="42" cy="54" rx="6" ry="3" transform="rotate(-15 42 54)" />
+          <ellipse cx="38" cy="62" rx="6" ry="3" transform="rotate(-15 38 62)" />
+          <ellipse cx="44" cy="68" rx="6" ry="3" transform="rotate(-15 44 68)" />
+          <ellipse cx="40" cy="76" rx="6" ry="3" transform="rotate(-15 40 76)" />
+        </g>
+        <g fill="#8f77aa" opacity="0.95">
+          <ellipse cx="62" cy="30" rx="6" ry="3" />
+          <ellipse cx="58" cy="38" rx="6" ry="3" />
+          <ellipse cx="64" cy="44" rx="6" ry="3" />
+          <ellipse cx="58" cy="52" rx="6" ry="3" />
+          <ellipse cx="64" cy="58" rx="6" ry="3" />
+          <ellipse cx="58" cy="66" rx="6" ry="3" />
+          <ellipse cx="64" cy="72" rx="6" ry="3" />
+        </g>
+        <g fill="#9b87b3" opacity="0.95">
+          <ellipse cx="80" cy="50" rx="6" ry="3" transform="rotate(15 80 50)" />
+          <ellipse cx="76" cy="58" rx="6" ry="3" transform="rotate(15 76 58)" />
+          <ellipse cx="82" cy="64" rx="6" ry="3" transform="rotate(15 82 64)" />
+          <ellipse cx="78" cy="72" rx="6" ry="3" transform="rotate(15 78 72)" />
+          <ellipse cx="84" cy="78" rx="6" ry="3" transform="rotate(15 84 78)" />
+        </g>
+
+        <!-- Chamomile Flowers -->
+        <g transform="translate(30, 70)">
+          <circle cx="0" cy="0" r="10" fill="#ffffff" opacity="0.9" />
+          <path d="M0 -12 C 3 -12, 3 0, 0 0 C -3 0, -3 -12, 0 -12" fill="#ffffff" />
+          <path d="M0 12 C 3 12, 3 0, 0 0 C -3 0, -3 12, 0 12" fill="#ffffff" />
+          <path d="M-12 0 C -12 3, 0 3, 0 0 C 0 -3, -12 -3, -12 0" fill="#ffffff" />
+          <path d="M12 0 C 12 3, 0 3, 0 0 C 0 -3, 12 -3, 12 0" fill="#ffffff" />
+          <path d="M-8 -8 C -8 -5, 0 0, 0 0 C 0 0, -5 -8, -8 -8" fill="#ffffff" />
+          <path d="M8 8 C 8 5, 0 0, 0 0 C 0 0, 5 8, 8 8" fill="#ffffff" />
+          <path d="M-8 8 C -8 5, 0 0, 0 0 C 0 0, -5 8, -8 8" fill="#ffffff" />
+          <path d="M8 -8 C 8 -5, 0 0, 0 0 C 0 0, 5 -8, 8 -8" fill="#ffffff" />
+          <circle cx="0" cy="0" r="5" fill="#e8c468" />
+        </g>
+        <g transform="translate(90, 65)">
+          <circle cx="0" cy="0" r="10" fill="#ffffff" opacity="0.9" />
+          <path d="M0 -12 C 3 -12, 3 0, 0 0 C -3 0, -3 -12, 0 -12" fill="#ffffff" />
+          <path d="M0 12 C 3 12, 3 0, 0 0 C -3 0, -3 12, 0 12" fill="#ffffff" />
+          <path d="M-12 0 C -12 3, 0 3, 0 0 C 0 -3, -12 -3, -12 0" fill="#ffffff" />
+          <path d="M12 0 C 12 3, 0 3, 0 0 C 0 -3, 12 -3, 12 0" fill="#ffffff" />
+          <circle cx="0" cy="0" r="4.5" fill="#e8c468" />
+        </g>
+
+        <!-- Binding Bow Ribbon -->
+        <path d="M50 142 C 55 140, 65 140, 70 142 C 68 145, 52 145, 50 142" fill="none" stroke="#d5c1a1"
+          stroke-width="4" />
+        <path d="M60 142 C 50 132, 45 142, 60 142 Z" fill="none" stroke="#d5c1a1" stroke-width="2" />
+        <path d="M60 142 C 70 132, 75 142, 60 142 Z" fill="none" stroke="#d5c1a1" stroke-width="2" />
+        <path d="M58 142 C 54 152, 48 160, 48 162" fill="none" stroke="#d5c1a1" stroke-width="2" />
+        <path d="M62 142 C 66 152, 72 160, 72 162" fill="none" stroke="#d5c1a1" stroke-width="2" />
+      </symbol>
+
+      <!-- SVG displacement filter to simulate organic deckle edges for vintage paper -->
+      <filter id="deckle-edge">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Wavy filter from Uiverse.io by Toseef-Ahmad -->
+      <filter id="wavy2">
+        <feTurbulence x="0" y="0" baseFrequency="0.02" numOctaves="5" seed="1"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" scale="20"></feDisplacementMap>
+      </filter>
+    </defs>
+  </svg>
+
+  <script src="lock.js"></script>
+</body>
+
+</html>
